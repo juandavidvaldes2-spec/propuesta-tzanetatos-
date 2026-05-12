@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Tzanetatos · EnLínea Solutions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --tz-green: #005031;
+    --tz-green-light: #65bc7b;
+    --tz-green-dark: #003822;
+    --en-teal: #7fd3c2;
+    --en-orange: #f59e0b;
+    --bg: #ffffff;
+    --bg-alt: #f7f8f6;
+    --bg-card: #fbfcfa;
+    --bg-elevated: #ffffff;
+    --border: #e3e6df;
+    --border-strong: #c8ccc2;
+    --text: #1a1f1a;
+    --text-muted: #5a6358;
+    --text-dim: #8a9088;
+    --footer-bg: #1d211d;
+    --max: 1180px;
+    --radius: 4px;
+  }
+
+  html, body {
+    font-family: 'Montserrat', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 1100px 700px at 95% 0%, rgba(0, 80, 49, 0.025) 0%, transparent 60%),
+      radial-gradient(ellipse 900px 600px at 5% 100%, rgba(127, 211, 194, 0.04) 0%, transparent 60%),
+      #ffffff;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 56px;
+    position: relative;
+  }
+
+  section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section.hero {
+    padding: 48px 0 100px;
+  }
+
+  section:last-child {
+    border-bottom: none;
+  }
+
+  /* ===== HEADER BAR ===== */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .top-bar .right {
+    color: var(--tz-green);
+    font-weight: 600;
+  }
+
+  /* ===== HERO ===== */
+  .hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 88px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-header .brand-pair {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .hero-header .brand-pair .from {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .hero-header .brand-pair img.enlinea {
+    height: 38px;
+    width: auto;
+  }
+
+  .hero-header .doc-meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .hero-header .doc-meta .label {
+    color: var(--tz-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .hero-header .doc-meta .value {
+    color: var(--text);
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--tz-green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid rgba(0, 80, 49, 0.3);
+    border-radius: 100px;
+    margin-bottom: 32px;
+    background: rgba(0, 80, 49, 0.04);
+    font-weight: 600;
+  }
+
+  .tz-hero-block {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .tz-hero-block .tz-hero-logo {
+    height: 96px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .tz-hero-block .tz-hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.04;
+    color: var(--tz-green);
+    letter-spacing: -2px;
+    margin: 0;
+  }
+
+  .hero h1 .accent {
+    color: var(--tz-green);
+  }
+
+  .hero p.sub {
+    font-size: 20px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 760px;
+    font-weight: 400;
+    margin-bottom: 56px;
+  }
+
+  .hero .for-block {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .hero .for-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    color: var(--tz-green);
+    font-weight: 600;
+    letter-spacing: -0.6px;
+  }
+
+  .hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-meta-grid .col .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--tz-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .hero-meta-grid .col .v {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--tz-green);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    display: inline-block;
+    font-weight: 600;
+  }
+
+  h2.sec-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1.2px;
+    line-height: 1.12;
+    margin-bottom: 22px;
+    max-width: 22ch;
+  }
+
+  h2.sec-title .em {
+    color: var(--tz-green);
+  }
+
+  p.lede {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 800px;
+    margin-bottom: 56px;
+    font-weight: 400;
+  }
+
+  /* ===== DIAGNOSIS CARDS ===== */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .diag-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .diag-card:hover {
+    border-color: var(--tz-green-light);
+  }
+
+  .diag-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 26px;
+    bottom: 26px;
+    width: 3px;
+    background: var(--tz-green);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .diag-card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--tz-green);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .diag-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .diag-card p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .diag-footer {
+    margin-top: 32px;
+    padding: 24px 30px;
+    background: rgba(0, 80, 49, 0.04);
+    border-left: 3px solid var(--tz-green);
+    border-radius: var(--radius);
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .diag-footer strong {
+    color: var(--tz-green);
+    font-weight: 600;
+  }
+
+  /* ===== OBJECTIVE LIST ===== */
+  .obj-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 880px;
+  }
+
+  .obj-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .obj-row:first-child {
+    border-top: none;
+  }
+
+  .obj-row .o-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--tz-green);
+    letter-spacing: 1px;
+    padding-top: 4px;
+    font-weight: 600;
+  }
+
+  .obj-row .o-body {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .obj-row .o-body strong {
+    color: var(--tz-green);
+    font-weight: 600;
+  }
+
+  /* ===== PHASES ===== */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .phase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--tz-green);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+  }
+
+  .phase-card .ph-meta .ph-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--tz-green);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .phase-card .ph-meta .ph-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--tz-green);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .phase-card .ph-meta .ph-time {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .phase-card .ph-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+  }
+
+  .phase-card .ph-body p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .phase-card .ph-deliverable {
+    background: rgba(0, 80, 49, 0.04);
+    border-left: 2px solid var(--tz-green-light);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .phase-card .ph-deliverable .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--tz-green);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-right: 10px;
+    font-weight: 600;
+  }
+
+  /* ===== ARCHITECTURE DIAGRAM ===== */
+  .arch-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 36px;
+    margin-bottom: 32px;
+  }
+
+  .arch-svg {
+    width: 100%;
+    height: auto;
+    max-width: 980px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .arch-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 16px;
+  }
+
+  .arch-legend .leg-row {
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .arch-legend .leg-row .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: var(--tz-green);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .arch-legend .leg-row .desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ===== HOW WE WORK ===== */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 56px;
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 20px;
+    padding: 26px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .work-row .w-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--tz-green);
+    letter-spacing: 1.5px;
+    padding-top: 4px;
+    font-weight: 600;
+  }
+
+  .work-row .w-body h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  .work-row .w-body p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    margin-top: 8px;
+  }
+
+  .price-card {
+    border-radius: var(--radius);
+    padding: 36px 38px;
+    position: relative;
+  }
+
+  .price-card.primary {
+    background: rgba(0, 80, 49, 0.05);
+    border: 1px solid var(--tz-green);
+  }
+
+  .price-card.future {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+  }
+
+  .price-card .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+
+  .price-card.primary .badge {
+    background: var(--tz-green);
+    color: #ffffff;
+  }
+
+  .price-card.future .badge {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--text-muted);
+  }
+
+  .price-card .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 22px;
+    letter-spacing: -0.4px;
+  }
+
+  .price-card .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .price-card .amount {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1.8px;
+    color: var(--text);
+  }
+
+  .price-card.primary .amount {
+    color: var(--tz-green);
+  }
+
+  .price-card .period {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .price-card .price-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 24px;
+  }
+
+  .price-card .terms {
+    list-style: none;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .price-card .terms li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    padding: 6px 0 6px 24px;
+    position: relative;
+    line-height: 1.55;
+  }
+
+  .price-card .terms li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 12px;
+    height: 2px;
+    background: var(--tz-green);
+  }
+
+  .pricing-summary {
+    margin-top: 36px;
+    padding: 24px 30px;
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--tz-green);
+  }
+
+  .pricing-summary .pricing-summary-text {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .pricing-summary .pricing-summary-text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ===== SIMPLE PRICING ===== */
+  .simple-price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .simple-price-grid.two-cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .simple-price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+  }
+
+  .simple-price-card.highlight {
+    background: rgba(0, 80, 49, 0.05);
+    border: 1px solid var(--tz-green);
+  }
+
+  .simple-price-card .sp-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--tz-green);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .simple-price-card .sp-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1.4px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .simple-price-card.highlight .sp-value {
+    color: var(--tz-green);
+    font-size: 48px;
+  }
+
+  .simple-price-card .sp-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .simple-price-card.highlight .sp-note {
+    border-top-color: rgba(0, 80, 49, 0.2);
+  }
+
+  /* ===== ABOUT ENLINEA ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 30px;
+  }
+
+  .about-card .about-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--en-teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .about-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.4px;
+    line-height: 1.3;
+  }
+
+  .about-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ===== CLOSE / CTA ===== */
+  section.close {
+    background: var(--footer-bg);
+    color: #ffffff;
+    border-bottom: none;
+    padding: 88px 0 64px;
+  }
+
+  section.close h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    max-width: 24ch;
+  }
+
+  section.close h2 .em {
+    color: var(--tz-green-light);
+  }
+
+  section.close p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .close-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 56px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .close-brand-row .close-en-logo {
+    height: 96px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cta-grid .cta-col .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--tz-green-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .cta-grid .cta-col .val {
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .footer-foot {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .footer-foot .accent {
+    color: var(--en-teal);
+  }
+
+  /* ===== TZ LOGO BADGE ===== */
+  .tz-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tz-mark img {
+    height: 52px;
+    width: auto;
+  }
+
+  .tz-mark .tz-text {
+    line-height: 1.2;
+  }
+
+  .tz-mark .tz-text .top {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .tz-mark .tz-text .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    color: var(--tz-green);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* ===== EN LOGO BADGE ===== */
+  .en-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .en-mark img {
+    height: 36px;
+    width: auto;
+  }
+
+  .en-mark .en-text {
+    line-height: 1.2;
+  }
+
+  .en-mark .en-text .top {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .en-mark .en-text .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .container {
+      padding: 0 28px;
+    }
+    .hero h1 {
+      font-size: 40px;
+    }
+    h2.sec-title {
+      font-size: 30px;
+    }
+    .hero-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .hero-header .doc-meta {
+      text-align: left;
+    }
+    .hero-meta-grid,
+    .diag-grid,
+    .work-grid,
+    .pricing-grid,
+    .simple-price-grid,
+    .arch-legend,
+    .about-grid,
+    .cta-grid {
+      grid-template-columns: 1fr;
+    }
+    .phase-card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .pricing-summary {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+    .pricing-summary .pricing-summary-total {
+      text-align: left;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="container">
+
+    <div class="hero-header">
+      <div class="en-mark">
+        <img src="enlinea-logo.png" alt="EnLínea Solutions">
+        <div class="en-text">
+          <div class="top">Preparado por</div>
+          <div class="name">EnLínea Solutions</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div class="label">Propuesta</div>
+        <div class="value">Programa de mentoría AI-native</div>
+        <div class="value" style="margin-top:6px;">12 de mayo de 2026</div>
+        <div class="value" style="color: var(--text-muted);">Vigencia: 30 días</div>
+      </div>
+    </div>
+
+    <span class="hero-tag">Mentoría · Arquitectura · Capacitación</span>
+
+    <div class="tz-hero-block">
+      <img src="tzanetatos-logo.png" alt="Tzanetatos" class="tz-hero-logo">
+      <div class="tz-hero-text">
+        <div class="tz-hero-label">Propuesta para</div>
+        <h1>Tzanetatos</h1>
+      </div>
+    </div>
+
+    <p class="sub">Programa de seis meses de mentoría técnica para acompañar al equipo de Tzanetatos en el desarrollo de capacidad propia de inteligencia artificial. EnLínea aporta guía técnica, arquitectura de referencia y acompañamiento al equipo interno. El conocimiento y los sistemas pertenecen a Tzanetatos al cierre del programa.</p>
+
+    <div class="hero-meta-grid">
+      <div class="col">
+        <div class="k">Duración</div>
+        <div class="v">6 meses por fases</div>
+      </div>
+      <div class="col">
+        <div class="k">Modalidad</div>
+        <div class="v">Acompañamiento técnico mensual</div>
+      </div>
+      <div class="col">
+        <div class="k">Inicio sugerido</div>
+        <div class="v">Junio 2026</div>
+      </div>
+      <div class="col">
+        <div class="k">Punto de partida</div>
+        <div class="v">Fase 1 (4 a 6 semanas)</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== ENFOQUE DEL PROGRAMA ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">El enfoque del programa</span>
+    <h2 class="sec-title">Datos que dirigen decisiones, <span class="em">agentes con propósito</span> y mentoría que deja el conocimiento dentro de Tzanetatos.</h2>
+    <p class="lede">El programa se enfoca en tres frentes que se trabajan en paralelo durante los seis meses. Los tres apuntan al mismo destino: convertir el uso de inteligencia artificial en una capacidad propia de Tzanetatos, no en un servicio externo del que la empresa depende.</p>
+
+    <div class="obj-list">
+
+      <div class="obj-row">
+        <div class="o-num">01</div>
+        <div class="o-body"><strong>Datos que dirigen decisiones operativas.</strong> El objetivo no es producir más reportes. Es que la información que ya existe llegue al usuario correcto, en el momento correcto, con un análisis útil para decidir. El vendedor en tienda sabe cómo abordar a un cliente específico. El líder de área ve oportunidades concretas y no resúmenes históricos. La data se vuelve insumo de acción.</div>
+      </div>
+
+      <div class="obj-row">
+        <div class="o-num">02</div>
+        <div class="o-body"><strong>Agentes con propósito de negocio.</strong> Acompañamos al equipo interno de Tzanetatos en el diseño de sistemas agénticos enfocados en problemas reales de la operación. Cada agente se desarrolla con datos propios de Tzanetatos y resuelve un problema concreto definido por la empresa. La priorización de los casos de uso se establece durante la Fase 1 según las necesidades operativas que Tzanetatos identifique.</div>
+      </div>
+
+      <div class="obj-row">
+        <div class="o-num">03</div>
+        <div class="o-body"><strong>Mentoría técnica que deja capacidad instalada.</strong> El programa funciona como acompañamiento al equipo interno de Tzanetatos. EnLínea trae la guía técnica, la arquitectura y la experiencia. El equipo de Tzanetatos construye con esa guía. Al cierre del programa, el conocimiento, las decisiones y los sistemas pertenecen a Tzanetatos.</div>
+      </div>
+
+      <div class="obj-row">
+        <div class="o-num">04</div>
+        <div class="o-body"><strong>Ventaja competitiva propietaria, no genérica.</strong> Lo que se construye está hecho a la medida de Tzanetatos, con sus datos, sus procesos y sus prioridades. No es una solución estándar de mercado. Es infraestructura propia que otros competidores no tienen y que se mantiene como activo de la empresa.</div>
+      </div>
+
+      <div class="obj-row">
+        <div class="o-num">05</div>
+        <div class="o-body"><strong>Continuidad sin dependencia.</strong> Al cierre del programa, Tzanetatos cuenta con un roadmap de continuidad, documentación operativa y un equipo interno capacitado para sostener y expandir lo construido. Cuando llegue la integración formal con el ERP el siguiente año, la base ya está lista para conectarse.</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== PHASES ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">El programa en cuatro fases</span>
+    <h2 class="sec-title">Cómo está <span class="em">estructurado</span> el trabajo de los seis meses.</h2>
+    <p class="lede">Cada fase tiene un foco distinto, una duración estimada y un entregable concreto que justifica el avance. El programa se aprueba por fases para que cada compromiso se respalde con resultados visibles antes de pasar al siguiente.</p>
+
+    <div class="phases-grid">
+
+      <div class="phase-card">
+        <div class="ph-meta">
+          <div class="ph-label">Fase 01</div>
+          <div class="ph-num">01</div>
+          <div class="ph-time">4 a 6 semanas</div>
+        </div>
+        <div class="ph-body">
+          <h3>Diagnóstico y roadmap</h3>
+          <p>Mapeo del estado actual de IA y datos en Tzanetatos. Auditoría de los proyectos piloto que ya están corriendo. Inventario de fuentes de datos disponibles. Identificación de los riesgos de seguridad presentes. Selección de los casos de uso prioritarios para los siguientes cinco meses. Construcción de un roadmap detallado con entregables mensuales.</p>
+          <div class="ph-deliverable">
+            <span class="lbl">Entrega</span>Documento ejecutivo con diagnóstico, mapa de arquitectura objetivo, casos de uso priorizados y roadmap detallado. Presentación formal a los interlocutores designados.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="ph-meta">
+          <div class="ph-label">Fase 02</div>
+          <div class="ph-num">02</div>
+          <div class="ph-time">Mes 2 a 3</div>
+        </div>
+        <div class="ph-body">
+          <h3>Acompañamiento en arquitectura de datos e inteligencia artificial</h3>
+          <p>Asesoría al equipo de Tzanetatos en el diseño de la infraestructura empresarial. Definición conjunta del stack: cuentas corporativas, control de acceso por rol, almacenamiento de información con permisos por usuario, preparación para la integración futura con el ERP. Guía técnica para la migración de los proyectos existentes hacia infraestructura organizacional. Protocolos de seguridad y manejo de información sensible.</p>
+          <div class="ph-deliverable">
+            <span class="lbl">Entrega</span>Documento de arquitectura objetivo, recomendación de configuración del entorno empresarial, protocolo de seguridad y guía de operación.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="ph-meta">
+          <div class="ph-label">Fase 03</div>
+          <div class="ph-num">03</div>
+          <div class="ph-time">Mes 3 a 5</div>
+        </div>
+        <div class="ph-body">
+          <h3>Mentoría en el desarrollo del caso de uso piloto</h3>
+          <p>Acompañamiento técnico al equipo de Tzanetatos en el diseño y desarrollo del primer agente con propósito de negocio. El caso de uso prioritario se define durante la Fase 1 según las necesidades operativas que Tzanetatos identifique. EnLínea aporta la guía técnica, la arquitectura del agente, las decisiones de diseño y el acompañamiento durante el desarrollo. El equipo interno de Tzanetatos hace la implementación con esa guía.</p>
+          <div class="ph-deliverable">
+            <span class="lbl">Entrega</span>Agente funcional en operación con un grupo piloto definido por Tzanetatos, documentación técnica del diseño, métricas de uso y plan de expansión.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="ph-meta">
+          <div class="ph-label">Fase 04</div>
+          <div class="ph-num">04</div>
+          <div class="ph-time">Mes 5 a 6</div>
+        </div>
+        <div class="ph-body">
+          <h3>Capacitación estructurada y handover</h3>
+          <p>Sesiones de capacitación organizadas por nivel. Usuarios finales: cómo aprovechar Claude en tareas cotidianas. Power users: cómo construir flujos y automatizaciones. Desarrolladores internos: cómo extender la arquitectura y construir nuevos agentes. Material que queda en la empresa: manuales, videos de las sesiones, prompts validados, casos documentados. Plan de continuidad para que Tzanetatos opere sin dependencia de EnLínea.</p>
+          <div class="ph-deliverable">
+            <span class="lbl">Entrega</span>Programa de capacitación impartido a los tres niveles, biblioteca de documentación interna y plan de continuidad escrito.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== ARCHITECTURE ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">Arquitectura de referencia</span>
+    <h2 class="sec-title">Cómo se <span class="em">ven los sistemas</span> al final del programa.</h2>
+    <p class="lede">Este es el modelo técnico que el programa construye. Cinco capas que trabajan juntas: identidad de usuarios, datos operativos, conocimiento de la empresa, agentes de inteligencia artificial e interfaces para los equipos. La arquitectura se valida y refina durante la Fase 1.</p>
+
+    <div class="arch-wrap">
+      <svg class="arch-svg" viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#005031" />
+          </marker>
+          <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#005031" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#65bc7b" stop-opacity="0.08" />
+          </linearGradient>
+        </defs>
+
+        <!-- Layer 1: Identity & Access -->
+        <rect x="40" y="30" width="900" height="78" rx="4" fill="url(#topGrad)" stroke="#005031" stroke-width="1.2"/>
+        <text x="60" y="58" font-family="JetBrains Mono, monospace" font-size="11" fill="#005031" font-weight="700" letter-spacing="2">CAPA 01 · IDENTIDAD Y ACCESO</text>
+        <text x="60" y="84" font-family="Montserrat, sans-serif" font-size="14" fill="#1a1f1a" font-weight="500">Single sign on corporativo · Control de acceso por rol · Federación con Microsoft Entra ID</text>
+
+        <!-- Layer 2: Data -->
+        <rect x="40" y="130" width="440" height="120" rx="4" fill="#fbfcfa" stroke="#005031" stroke-width="1.2"/>
+        <text x="60" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#005031" font-weight="700" letter-spacing="2">CAPA 02 · DATOS</text>
+        <text x="60" y="184" font-family="Montserrat, sans-serif" font-size="13" fill="#1a1f1a" font-weight="500">Almacén corporativo de información operativa</text>
+        <text x="60" y="206" font-family="Montserrat, sans-serif" font-size="12" fill="#5a6358">Datos de ventas, cartera, clientes, inventario</text>
+        <text x="60" y="226" font-family="Montserrat, sans-serif" font-size="12" fill="#5a6358">Permisos por rol · Trazabilidad · Auditoría</text>
+
+        <!-- Layer 2 right: Knowledge base -->
+        <rect x="500" y="130" width="440" height="120" rx="4" fill="#fbfcfa" stroke="#005031" stroke-width="1.2"/>
+        <text x="520" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#005031" font-weight="700" letter-spacing="2">CAPA 03 · CONOCIMIENTO</text>
+        <text x="520" y="184" font-family="Montserrat, sans-serif" font-size="13" fill="#1a1f1a" font-weight="500">Base de conocimiento empresarial</text>
+        <text x="520" y="206" font-family="Montserrat, sans-serif" font-size="12" fill="#5a6358">Documentos, procedimientos, políticas internas</text>
+        <text x="520" y="226" font-family="Montserrat, sans-serif" font-size="12" fill="#5a6358">Búsqueda semántica con permisos por usuario</text>
+
+        <!-- Layer 3: AI orchestration -->
+        <rect x="40" y="280" width="900" height="120" rx="4" fill="#fbfcfa" stroke="#005031" stroke-width="1.4"/>
+        <text x="60" y="308" font-family="JetBrains Mono, monospace" font-size="11" fill="#005031" font-weight="700" letter-spacing="2">CAPA 04 · ORQUESTACIÓN DE INTELIGENCIA ARTIFICIAL</text>
+
+        <!-- Agent boxes -->
+        <rect x="60" y="324" width="200" height="60" rx="3" fill="#ffffff" stroke="#65bc7b" stroke-width="1.2"/>
+        <text x="160" y="350" font-family="Montserrat, sans-serif" font-size="12" fill="#1a1f1a" font-weight="600" text-anchor="middle">Agente de ventas</text>
+        <text x="160" y="370" font-family="Montserrat, sans-serif" font-size="11" fill="#5a6358" text-anchor="middle">Cartera · cliente · cobertura</text>
+
+        <rect x="280" y="324" width="200" height="60" rx="3" fill="#ffffff" stroke="#65bc7b" stroke-width="1.2"/>
+        <text x="380" y="350" font-family="Montserrat, sans-serif" font-size="12" fill="#1a1f1a" font-weight="600" text-anchor="middle">Agente de operación</text>
+        <text x="380" y="370" font-family="Montserrat, sans-serif" font-size="11" fill="#5a6358" text-anchor="middle">Reportes · alertas · análisis</text>
+
+        <rect x="500" y="324" width="200" height="60" rx="3" fill="#ffffff" stroke="#65bc7b" stroke-width="1.2"/>
+        <text x="600" y="350" font-family="Montserrat, sans-serif" font-size="12" fill="#1a1f1a" font-weight="600" text-anchor="middle">Asistente de equipo</text>
+        <text x="600" y="370" font-family="Montserrat, sans-serif" font-size="11" fill="#5a6358" text-anchor="middle">Conocimiento interno · soporte</text>
+
+        <rect x="720" y="324" width="200" height="60" rx="3" fill="#ffffff" stroke="#65bc7b" stroke-width="1.2"/>
+        <text x="820" y="350" font-family="Montserrat, sans-serif" font-size="12" fill="#1a1f1a" font-weight="600" text-anchor="middle">Agentes futuros</text>
+        <text x="820" y="370" font-family="Montserrat, sans-serif" font-size="11" fill="#5a6358" text-anchor="middle">Logística · finanzas · otros</text>
+
+        <!-- Layer 4: Interface -->
+        <rect x="40" y="430" width="900" height="100" rx="4" fill="url(#topGrad)" stroke="#005031" stroke-width="1.2"/>
+        <text x="60" y="458" font-family="JetBrains Mono, monospace" font-size="11" fill="#005031" font-weight="700" letter-spacing="2">CAPA 05 · INTERFAZ DE USUARIO</text>
+        <text x="60" y="484" font-family="Montserrat, sans-serif" font-size="13" fill="#1a1f1a" font-weight="500">Móvil para vendedores en tienda · Web para usuarios internos · Integraciones con sistemas existentes</text>
+        <text x="60" y="510" font-family="Montserrat, sans-serif" font-size="12" fill="#5a6358">Cada usuario ve solo lo que su rol permite. La información viaja a la persona correcta sin necesidad de aprobaciones manuales.</text>
+
+        <!-- Connecting lines -->
+        <line x1="260" y1="250" x2="260" y2="280" stroke="#005031" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="720" y1="250" x2="720" y2="280" stroke="#005031" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="490" y1="400" x2="490" y2="430" stroke="#005031" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="490" y1="108" x2="490" y2="130" stroke="#005031" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      </svg>
+
+      <div class="arch-legend">
+
+        <div class="leg-row">
+          <div class="name">Capa de identidad y acceso</div>
+          <div class="desc">Toda persona que usa el sistema lo hace con su cuenta corporativa. La organización controla el acceso, no el usuario.</div>
+        </div>
+
+        <div class="leg-row">
+          <div class="name">Capa de datos operativos</div>
+          <div class="desc">Información de ventas, cartera, inventario y clientes con permisos por rol. Los datos pertenecen a Tzanetatos, no a las máquinas locales.</div>
+        </div>
+
+        <div class="leg-row">
+          <div class="name">Capa de conocimiento empresarial</div>
+          <div class="desc">Documentos, políticas y procedimientos internos consultables con búsqueda semántica respetando permisos.</div>
+        </div>
+
+        <div class="leg-row">
+          <div class="name">Capa de orquestación de IA</div>
+          <div class="desc">Agentes con propósito de negocio que toman datos de las capas inferiores y producen acciones útiles para usuarios específicos.</div>
+        </div>
+
+        <div class="leg-row">
+          <div class="name">Capa de interfaz de usuario</div>
+          <div class="desc">Móvil para vendedores en tienda, web para usuarios internos, integraciones con los sistemas que ya están en producción.</div>
+        </div>
+
+        <div class="leg-row">
+          <div class="name">Compatibilidad con el ERP futuro</div>
+          <div class="desc">El diseño deja preparada la integración con el ERP de Microsoft cuando esté operativo el siguiente año, sin depender de él para arrancar.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== HOW WE WORK ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">Cómo trabajamos con la realidad de Tzanetatos</span>
+    <h2 class="sec-title">El programa <span class="em">se adapta</span> a cómo opera la empresa.</h2>
+    <p class="lede">Un programa de seis meses funciona si respeta los tiempos, los recursos y la forma de tomar decisiones del cliente. Estos son los principios operativos del proyecto.</p>
+
+    <div class="work-grid">
+
+      <div class="work-row">
+        <div class="w-num">01</div>
+        <div class="w-body">
+          <h4>Roadmap revisable cada dos semanas</h4>
+          <p>Las prioridades de un programa de transformación pueden cambiar según la realidad operativa. El roadmap se revisa cada dos semanas en una sesión corta para ajustar foco sin perder dirección.</p>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="w-num">02</div>
+        <div class="w-body">
+          <h4>Documentación que queda en Tzanetatos</h4>
+          <p>Cada sesión de trabajo genera documentación que pasa al equipo interno. Decisiones técnicas, prompts validados, configuraciones, manuales operativos. Todo se entrega en formatos editables.</p>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="w-num">03</div>
+        <div class="w-body">
+          <h4>Coordinación con el ERP en paralelo</h4>
+          <p>El programa avanza en paralelo a la implementación del ERP de Microsoft. Las decisiones de arquitectura toman en cuenta esa integración futura sin frenarse por ella.</p>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="w-num">04</div>
+        <div class="w-body">
+          <h4>Discreción operativa</h4>
+          <p>El programa opera con bajo perfil dentro de la organización. Las comunicaciones, presupuestos y avances se manejan únicamente con los interlocutores designados por Tzanetatos.</p>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="w-num">05</div>
+        <div class="w-body">
+          <h4>Métricas de retorno por caso de uso</h4>
+          <p>Cada caso de uso piloto se mide contra impacto comercial concreto: tiempo ahorrado, ventas atribuibles, decisiones aceleradas. No se evalúa como proyecto técnico aislado.</p>
+        </div>
+      </div>
+
+      <div class="work-row">
+        <div class="w-num">06</div>
+        <div class="w-body">
+          <h4>Sin distraer la operación del día a día</h4>
+          <p>Las sesiones se agendan respetando los tiempos del equipo de Tzanetatos. Las tareas técnicas las absorbe EnLínea y el técnico asignado, no el equipo del cliente.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== ALCANCE OPERATIVO ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">Alcance operativo del programa</span>
+    <h2 class="sec-title">Cuántas reuniones, <span class="em">cuántas personas,</span> cuántas horas.</h2>
+    <p class="lede">Estos son los números concretos del programa. Lo que sigue define el alcance del trabajo durante los seis meses y sirve como referencia para medir el avance mes a mes.</p>
+
+    <div class="diag-grid">
+
+      <div class="diag-card">
+        <div class="num">REUNIONES</div>
+        <h3>5 reuniones al mes · 30 reuniones en el programa</h3>
+        <p>4 sesiones semanales con el equipo técnico de Tzanetatos (1.5 horas cada una) más 1 reunión mensual de revisión con los interlocutores principales. Las reuniones son online por defecto, con visitas presenciales en momentos clave del programa.</p>
+      </div>
+
+      <div class="diag-card">
+        <div class="num">CAPACITACIÓN</div>
+        <h3>6 sesiones formales · hasta 30 personas formadas</h3>
+        <p>La capacitación estructurada se imparte en los meses 5 y 6, en tres niveles: usuarios finales (hasta 20 personas), power users (hasta 8 personas) y desarrolladores internos (hasta 4 personas). Cada nivel recibe 2 sesiones dedicadas a su perfil.</p>
+      </div>
+
+      <div class="diag-card">
+        <div class="num">MODALIDAD</div>
+        <h3>Mixta · online y presencial</h3>
+        <p>Las reuniones recurrentes son online (Google Meet o Microsoft Teams). Visitas presenciales en momentos clave: kickoff, presentación de Fase 1, sesiones de capacitación grupal y cierre del programa. En total, entre 4 y 6 visitas presenciales a lo largo de los seis meses.</p>
+      </div>
+
+      <div class="diag-card">
+        <div class="num">EQUIPO</div>
+        <h3>Mismo equipo durante todo el programa</h3>
+        <p>El equipo de EnLínea asignado al programa permanece igual durante los seis meses. Esto mantiene continuidad en las decisiones técnicas, en el conocimiento del contexto de Tzanetatos y en la relación con el equipo interno.</p>
+      </div>
+
+      <div class="diag-card">
+        <div class="num">DOCUMENTACIÓN</div>
+        <h3>Material que queda dentro de Tzanetatos</h3>
+        <p>Toda sesión de trabajo y capacitación genera documentación que pasa al equipo interno: actas, decisiones técnicas, manuales operativos, prompts validados, guías de uso y videos de las capacitaciones cuando aplique.</p>
+      </div>
+
+      <div class="diag-card">
+        <div class="num">FLEXIBILIDAD</div>
+        <h3>Ajustes según las necesidades reales</h3>
+        <p>Si Tzanetatos requiere capacitar a más personas, agregar visitas presenciales o ampliar el alcance de algún caso de uso, el programa se puede ajustar. Las modificaciones se acuerdan por escrito antes del mes en que aplican.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== PRICING ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">Inversión</span>
+    <h2 class="sec-title">Modalidad de pago <span class="em">y duración</span> del programa.</h2>
+    <p class="lede">El programa opera bajo una modalidad de pago mensual durante todo el tiempo que dure el acompañamiento, con una duración mínima de seis meses para garantizar la continuidad del trabajo.</p>
+
+    <div class="simple-price-grid two-cols">
+
+      <div class="simple-price-card">
+        <div class="sp-label">Duración mínima</div>
+        <div class="sp-value">6 meses</div>
+        <div class="sp-note">Programa de mentoría técnica con posibilidad de extensión según las necesidades de Tzanetatos</div>
+      </div>
+
+      <div class="simple-price-card highlight">
+        <div class="sp-label">Inversión mensual</div>
+        <div class="sp-value">$3,000 USD</div>
+        <div class="sp-note">Pago mensual contra los entregables del mes anterior</div>
+      </div>
+
+    </div>
+
+    <div class="pricing-summary">
+      <div class="pricing-summary-text">
+        Tzanetatos puede detener el programa al cierre de cualquier mes sin penalización después del periodo mínimo. La facturación es mensual y cada pago se respalda con los entregables completados durante el mes anterior.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== ABOUT ENLINEA ============== -->
+<section>
+  <div class="container">
+
+    <span class="sec-label">Quién está detrás del programa</span>
+    <h2 class="sec-title">Sobre <span class="em">EnLínea Solutions.</span></h2>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <div class="about-tag">EnLínea Solutions</div>
+        <h3>Mentoría técnica y acompañamiento en inteligencia artificial empresarial.</h3>
+        <p>Unidad de soluciones nacida dentro de una empresa de estudios de mercado en Panamá. Trabaja con empresas que están desarrollando capacidad propia de inteligencia artificial y automatización, aportando la guía técnica y el acompañamiento al equipo interno del cliente.</p>
+      </div>
+
+      <div class="about-text">
+        <p>EnLínea trabaja con clientes en distintos sectores acompañando el diseño de sistemas que combinan inteligencia artificial, automatización y datos operativos. El enfoque es desarrollar capacidad propia dentro del cliente, no entregar sistemas cerrados que dependen del proveedor.</p>
+        <p>En programas de mentoría como este, EnLínea asigna recursos especializados en arquitectura de inteligencia artificial empresarial. El trabajo se desarrolla con dedicación constante durante los seis meses, con sesiones recurrentes, decisiones técnicas documentadas y guía directa al equipo del cliente.</p>
+        <p>Al cierre de los seis meses, Tzanetatos opera de forma autónoma sobre la capacidad desarrollada con el equipo interno.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============== CLOSE / CONTACT ============== -->
+<section class="close">
+  <div class="container">
+
+    <div class="close-brand-row">
+      <img src="enlinea-logo.png" alt="EnLínea Solutions" class="close-en-logo">
+    </div>
+
+    <div class="cta-grid">
+
+      <div class="cta-col">
+        <div class="lbl">Contacto</div>
+        <div class="val">Juan David Valdés<br>EnLínea Solutions</div>
+      </div>
+
+      <div class="cta-col">
+        <div class="lbl">Correo</div>
+        <div class="val">jvaldes@enlineasolutions.com</div>
+      </div>
+
+      <div class="cta-col">
+        <div class="lbl">Sitio</div>
+        <div class="val">enlineasolutions.com</div>
+      </div>
+
+    </div>
+
+    <div class="footer-foot">
+      <span>Propuesta confidencial · Tzanetatos · 12 de mayo de 2026</span>
+      <span><span class="accent">EnLínea</span> Solutions</span>
+    </div>
+
+  </div>
+</section>
+
+
+</body>
+</html>
